@@ -1,0 +1,2590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Operación Segura de Montacargas — Guía Interactiva de Estudio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-positive: 5px solid var(--positive);
+      --inset-rule-warning: 5px solid var(--warning);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-container: #e3f2eb;
+      --warning: #b35400;
+      --warning-container: #fdf2e6;
+      --error-container: #fbeae7;
+
+      /* Focus ring */
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 310px);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-xl) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .main-column {
+      max-width: 72ch;
+    }
+
+    .side-column {
+      align-self: start;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      font-weight: 800;
+    }
+    h1 { font-size: var(--display-size); }
+    h2 { font-size: var(--headline-size); margin-top: var(--space-2xl); }
+    h3 { font-size: var(--subhead-size); font-weight: 700; margin-top: var(--space-xl); }
+    p { margin: 0 0 var(--space-md) 0; max-width: 65ch; }
+    ul, ol { margin: 0 0 var(--space-md) 0; padding-left: var(--space-lg); max-width: 65ch; }
+    li { margin-bottom: var(--space-sm); }
+
+    .lead {
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--on-surface);
+      font-weight: 400;
+      margin-bottom: var(--space-lg);
+    }
+
+    .caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top index rule & header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .doc-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .status-tag--warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    .status-tag--error {
+      background: var(--background);
+      color: var(--error);
+      border: 2px solid var(--error);
+    }
+
+    /* Section step heading */
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: 2px solid var(--on-surface);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1rem;
+      margin-top: var(--space-xs);
+    }
+
+    .step-badge--sm {
+      width: 26px;
+      height: 26px;
+      font-size: 0.8125rem;
+      margin-top: 0;
+    }
+
+    /* Inset callouts */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .inset--white {
+      background: var(--background);
+    }
+
+    .inset--error {
+      border-left: var(--inset-rule-error);
+      background: var(--background);
+    }
+
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+      background: var(--surface-container-low);
+    }
+
+    .inset--warning {
+      border-left: var(--inset-rule-warning);
+      background: var(--surface-container-low);
+    }
+
+    .inset-title {
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    /* Key figure strip */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+
+    .figure-tile {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    .figure-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    /* Buttons */
+    .button {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.7rem var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      box-shadow: var(--button-ground);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+
+    .button:hover {
+      background: var(--tertiary);
+    }
+
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .button--active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+      border: 1px solid var(--primary);
+    }
+
+    .button--active:hover {
+      background: var(--primary);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin: var(--space-md) 0;
+    }
+
+    /* Focus states (Handbook Treatment 4) */
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    a:visited {
+      color: var(--secondary);
+    }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Form controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .input-box,
+    .select-box {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.55rem var(--space-sm);
+      min-height: 44px;
+      width: 100%;
+    }
+
+    .select-box {
+      padding-right: var(--space-xl);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Tables & Summary lists */
+    .handbook-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-lg) 0;
+      font-size: 0.95rem;
+    }
+
+    .handbook-table th {
+      text-align: left;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+    }
+
+    .handbook-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .handbook-table th.num,
+    .handbook-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-list {
+      margin: var(--space-md) 0;
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .summary-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 1fr) minmax(0, 1.5fr);
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      align-items: baseline;
+    }
+
+    .summary-key {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .summary-val {
+      color: var(--on-surface);
+    }
+
+    /* Interactive lab panels */
+    .lab-panel {
+      border-top: 2px solid var(--on-surface);
+      border-bottom: 2px solid var(--on-surface);
+      background: var(--background);
+      padding: var(--space-lg) 0;
+      margin: var(--space-xl) 0;
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .lab-title {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin: 0;
+    }
+
+    /* Two-column lab grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Side column TOC & Progress */
+    .side-box {
+      border-top: 4px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .side-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-list li {
+      border-bottom: 1px solid var(--outline-variant);
+      margin: 0;
+    }
+
+    .toc-list a {
+      display: block;
+      padding: var(--space-xs) 0;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      color: var(--on-surface);
+    }
+
+    .toc-list a:hover {
+      text-decoration: underline;
+      color: var(--tertiary);
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container);
+      border: 1px solid var(--on-surface);
+      margin: var(--space-sm) 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* EPP grid */
+    .epp-layout {
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .epp-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .epp-item-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-sm);
+      align-items: center;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* 360 Schematic & Checklist */
+    .schematic-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+
+    .zone-hotspot {
+      cursor: pointer;
+    }
+
+    .zone-hotspot rect,
+    .zone-hotspot circle {
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+
+    .checklist-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      align-items: start;
+    }
+
+    .checklist-row--active {
+      border-left: 5px solid var(--tertiary);
+      padding-left: var(--space-sm);
+      background: var(--surface-container-low);
+    }
+
+    .checklist-row--fault {
+      border-left: 5px solid var(--error);
+      padding-left: var(--space-sm);
+    }
+
+    /* Rules list */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+
+    .rule-item {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-sm);
+    }
+
+    .rule-num {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Dual slider + number layout */
+    .dual-control {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Flowchart steps */
+    .flow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: var(--space-md) 0;
+    }
+
+    .flow-node {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+    }
+
+    .flow-node--active {
+      border-left: 5px solid var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    .flow-node--blocked {
+      border-left: 5px solid var(--error);
+      background: var(--background);
+    }
+
+    /* KPI Bar Chart (Handbook flat bars, tabular values directly labeled) */
+    .kpi-chart-wrap {
+      margin: var(--space-lg) 0;
+      padding: var(--space-md) 0;
+      border-top: 1px solid var(--on-surface);
+      border-bottom: 1px solid var(--on-surface);
+    }
+
+    .kpi-bar-group {
+      margin-bottom: var(--space-md);
+    }
+
+    .kpi-bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9375rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-bar-track {
+      height: 24px;
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--on-surface);
+      position: relative;
+    }
+
+    .kpi-bar-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Quiz options */
+    .quiz-block {
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    /* Collapsible details */
+    details.handbook-details {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      margin: var(--space-md) 0;
+    }
+
+    details.handbook-details summary {
+      font-weight: 700;
+      color: var(--tertiary);
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .error-text {
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .positive-text {
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    .warning-text {
+      color: var(--warning);
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .side-column {
+        order: -1;
+      }
+      .epp-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+      }
+      .summary-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .checklist-row {
+        grid-template-columns: 1fr;
+      }
+      .dual-control {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <main class="main-column">
+      <header>
+        <div class="index-header">
+          <span>Guía Interactiva de Estudio · Seguridad Logística</span>
+          <span>SOP_SF_VCIO_1.3.3 · Caso CD Pasto</span>
+        </div>
+
+        <div class="doc-meta-row">
+          <span class="status-tag">Versión 3 · 24 mayo 2022</span>
+          <span class="status-tag">Revisión · 21 septiembre 2023</span>
+          <span class="status-tag">Límite interno: 10 km/h · 3,4 t</span>
+        </div>
+
+        <h1>Operación Segura de Montacargas</h1>
+        <p class="lead">
+          Manual interactivo para estudiantes y operarios sobre cómo un centro de distribución organiza la habilitación del montacarguista, la inspección 360° con registro digital, las reglas críticas en pasillo, el apilamiento y los indicadores de productividad.
+        </p>
+
+        <div class="inset">
+          <div class="inset-title">Nota de alcance del caso empresarial</div>
+          <p style="margin-bottom: 0;">
+            Esta guía es una reconstrucción didáctica basada en el procedimiento documentado para el <strong>Centro de Distribución Pasto</strong>. Parámetros como la capacidad nominal de <strong>3,4 toneladas</strong>, el límite de <strong>10 km/h</strong> o la vigencia específica de certificados corresponden al caso estudiado y no sustituyen las normas legales vigentes ni el manual del fabricante de cada equipo.
+          </p>
+        </div>
+
+        <div class="figures-grid">
+          <div class="figure-tile">
+            <div class="figure-label">Velocidad máxima</div>
+            <div class="figure-value">10 km/h</div>
+            <div class="figure-desc">Límite interno obligatorio en zonas de circulación del CD Pasto.</div>
+          </div>
+          <div class="figure-tile">
+            <div class="figure-label">Capacidad nominal</div>
+            <div class="figure-value">3,4 t</div>
+            <div class="figure-desc">Tope de carga de referencia declarado para el equipo del caso.</div>
+          </div>
+          <div class="figure-tile">
+            <div class="figure-label">EPP exigidos</div>
+            <div class="figure-value">5</div>
+            <div class="figure-desc">Elementos obligatorios antes de abordar el autoelevador.</div>
+          </div>
+          <div class="figure-tile">
+            <div class="figure-label">Flujograma</div>
+            <div class="figure-value">8 pasos</div>
+            <div class="figure-desc">Secuencia con compuerta de decisión en el registro preoperacional.</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECCIÓN 1: OBJETIVO, ALCANCE, DEFINICIONES Y RESPONSABILIDADES -->
+      <section id="sec-responsabilidades">
+        <div class="section-heading">
+          <span class="step-badge">1</span>
+          <h2>Solo opera quien cumple requisitos vigentes y asume trazabilidad</h2>
+        </div>
+
+        <p>
+          El procedimiento del Centro de Distribución Pasto tiene un propósito directo: <strong>prevenir accidentes, incidentes, lesiones graves o fatales y daños a las instalaciones</strong>. Aplica a los operadores autorizados en todas las etapas del turno: inspección del equipo, registro preoperacional, conducción, almacenamiento y manipulación de productos.
+        </p>
+
+        <div class="summary-list">
+          <div class="summary-row">
+            <div class="summary-key">Autoelevador</div>
+            <div class="summary-val">Vehículo de combustión o eléctrico destinado al transporte y elevación de cargas en el centro de distribución.</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-key">Operario de autoelevador</div>
+            <div class="summary-val">Persona con certificación de competencia avalada por el <strong>SENA</strong> o la <strong>ONAC</strong> y licencia de conducción categoría <strong>B1</strong>.</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-key">Requisitos del caso</div>
+            <div class="summary-val">Licencia B1 vigente <strong>sin multas ni comparendos</strong>, y certificación de competencia con vigencia <strong>inferior a un año</strong>.</div>
+          </div>
+        </div>
+
+        <h3>Seis responsabilidades operativas del montacarguista</h3>
+        <ol>
+          <li>Cumplir los requisitos de autorización definidos por la empresa antes de operar cualquier equipo.</li>
+          <li>Portar y utilizar correctamente los Elementos de Protección Personal (EPP) durante toda la jornada.</li>
+          <li>Acatar los controles internos de seguridad (velocidad, carga, peatones y fatiga).</li>
+          <li>Realizar la inspección 360° y diligenciar el registro preoperacional digital al iniciar el turno.</li>
+          <li>Comunicar de inmediato cualquier novedad o falla al supervisor responsable.</li>
+          <li>Ejecutar los procedimientos establecidos para apilamiento, desapilamiento y manejo de productos.</li>
+        </ol>
+
+        <div class="lab-panel" id="lab-habilitacion">
+          <div class="lab-header">
+            <h3 class="lab-title">Verificador de habilitación del operador</h3>
+            <span class="status-tag">Práctica 1 · Requisitos del documento</span>
+          </div>
+          <p class="caption">
+            Evalúa si un aspirante u operario puede recibir autorización de turno según los criterios registrados en el procedimiento del CD Pasto.
+          </p>
+
+          <div class="split-grid">
+            <div>
+              <div class="field-group">
+                <label class="field-label" for="hab-licencia">Estado de licencia de conducción categoría B1</label>
+                <select class="select-box" id="hab-licencia" onchange="evaluarHabilitacion()">
+                  <option value="vigente_limpia">Vigente, sin multas ni comparendos</option>
+                  <option value="vigente_comparendo">Vigente, pero registra un comparendo pendiente</option>
+                  <option value="vencida">Licencia vencida o de otra categoría</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="hab-cert">Certificación de competencia (SENA o ONAC)</label>
+                <select class="select-box" id="hab-cert" onchange="evaluarHabilitacion()">
+                  <option value="avalada_vigente">Avalada por SENA u ONAC, emitida hace menos de 1 año</option>
+                  <option value="avalada_vencida">Avalada por SENA u ONAC, pero con más de 1 año</option>
+                  <option value="sin_aval">Sin certificación SENA ni ONAC</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="hab-fatiga">Condición física al iniciar turno</label>
+                <select class="select-box" id="hab-fatiga" onchange="evaluarHabilitacion()">
+                  <option value="apto">Alerta y en condiciones aptas para operar</option>
+                  <option value="fatiga">Presenta sueño o cansancio evidente</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="hab-resultado" class="inset inset--positive" aria-live="polite">
+              <div class="inset-title">Dictamen: HABILITADO PARA INSPECCIÓN PREOPERACIONAL</div>
+              <p style="margin-bottom: 0;">Cumple con licencia B1 sin comparendos, certificación SENA/ONAC menor a un año y estado físico apto. Puede pasar a verificar sus EPP y la inspección 360°.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: ELEMENTOS DE PROTECCIÓN PERSONAL -->
+      <section id="sec-epp">
+        <div class="section-heading">
+          <span class="step-badge">2</span>
+          <h2>Cinco elementos de protección obligatorios antes de encender el equipo</h2>
+        </div>
+
+        <p>
+          La operación en centro de distribución expone al operario a caída de objetos, bordes de estibas, proyección de partículas y tránsito compartido. El procedimiento establece cinco EPP obligatorios que debes verificar antes de subir a la cabina.
+        </p>
+
+        <div class="lab-panel" id="lab-epp">
+          <div class="lab-header">
+            <h3 class="lab-title">Inspector interactivo de EPP (marca cada elemento verificado)</h3>
+            <span class="status-tag" id="epp-counter-tag">0 de 5 verificados</span>
+          </div>
+
+          <div class="epp-layout">
+            <div class="schematic-box">
+              <svg viewBox="0 0 240 320" width="100%" aria-hidden="true" style="display:block; max-width:240px;">
+                <!-- Silueta técnica del operario -->
+                <rect x="20" y="12" width="200" height="296" fill="none" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                <!-- Cabeza / Casco -->
+                <path d="M88 54 C88 30, 152 30, 152 54 L156 58 L84 58 Z" id="svg-epp-casco" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"></path>
+                <!-- Rostro -->
+                <rect x="96" y="58" width="48" height="36" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                <!-- Gafas -->
+                <rect x="98" y="64" width="20" height="10" id="svg-epp-gafas-l" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                <rect x="122" y="64" width="20" height="10" id="svg-epp-gafas-r" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                <!-- Torso / Chaleco reflectivo -->
+                <rect x="78" y="100" width="84" height="92" id="svg-epp-chaleco" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                <rect x="78" y="124" width="84" height="10" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+                <rect x="78" y="156" width="84" height="10" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+                <!-- Brazos y Guantes anticorte -->
+                <rect x="52" y="104" width="24" height="66" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                <rect x="164" y="104" width="24" height="66" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                <rect x="52" y="170" width="24" height="26" id="svg-epp-guantes-l" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                <rect x="164" y="170" width="24" height="26" id="svg-epp-guantes-r" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                <!-- Piernas -->
+                <rect x="84" y="192" width="32" height="72" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                <rect x="124" y="192" width="32" height="72" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                <!-- Botas de seguridad -->
+                <rect x="78" y="264" width="40" height="24" id="svg-epp-botas-l" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                <rect x="122" y="264" width="40" height="24" id="svg-epp-botas-r" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                <!-- Etiquetas -->
+                <text x="164" y="48" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">1. Casco</text>
+                <text x="164" y="73" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">2. Gafas</text>
+                <text x="192" y="185" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">3. Guantes</text>
+                <text x="10" y="146" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">4. Chaleco</text>
+                <text x="168" y="280" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">5. Botas</text>
+              </svg>
+              <p class="caption" style="margin-top: var(--space-sm); margin-bottom: 0;">
+                Los elementos en azul claro pasan a verde al quedar verificados.
+              </p>
+            </div>
+
+            <div>
+              <div class="epp-list" id="epp-checkbox-list">
+                <div class="epp-item-row">
+                  <input type="checkbox" id="epp-casco" onchange="toggleEpp('casco', this.checked)">
+                  <div>
+                    <label class="field-label" for="epp-casco">Casco de seguridad</label>
+                    <div class="field-hint">Protege contra impactos en zonas de estantería elevada y caída de embalajes.</div>
+                  </div>
+                </div>
+
+                <div class="epp-item-row">
+                  <input type="checkbox" id="epp-gafas" onchange="toggleEpp('gafas', this.checked)">
+                  <div>
+                    <label class="field-label" for="epp-gafas">Gafas de seguridad</label>
+                    <div class="field-hint">Resguardan la vista frente a polvo en bodega, astillas de estiba o fluidos del equipo.</div>
+                  </div>
+                </div>
+
+                <div class="epp-item-row">
+                  <input type="checkbox" id="epp-guantes" onchange="toggleEpp('guantes', this.checked)">
+                  <div>
+                    <label class="field-label" for="epp-guantes">Guantes anticorte</label>
+                    <div class="field-hint">Previenen lesiones en manos al revisar estibas de madera, zunchos o componentes mecánicos.</div>
+                  </div>
+                </div>
+
+                <div class="epp-item-row">
+                  <input type="checkbox" id="epp-chaleco" onchange="toggleEpp('chaleco', this.checked)">
+                  <div>
+                    <label class="field-label" for="epp-chaleco">Chaleco reflectivo</label>
+                    <div class="field-hint">Asegura alta visibilidad en cruces, puertas de muelle y pasillos con baja iluminación.</div>
+                  </div>
+                </div>
+
+                <div class="epp-item-row" style="border-bottom: 0;">
+                  <input type="checkbox" id="epp-botas" onchange="toggleEpp('botas', this.checked)">
+                  <div>
+                    <label class="field-label" for="epp-botas">Botas de seguridad</label>
+                    <div class="field-hint">Protegen los pies contra aplastamiento y ofrecen suela antideslizante en pisos industriales.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="button-row">
+                <button type="button" class="button button--secondary" onclick="marcarTodosEpp(true)">Verificar los 5 EPP</button>
+                <button type="button" class="button button--secondary" onclick="marcarTodosEpp(false)">Limpiar selección</button>
+              </div>
+
+              <div id="epp-status-box" class="inset inset--warning" aria-live="polite" style="margin-bottom: 0;">
+                <div class="inset-title">Verificación incompleta</div>
+                <p style="margin-bottom: 0;">Marca los 5 elementos obligatorios para confirmar que estás equipado conforme al SOP.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: INSPECCIÓN 360° Y CHECKLIST DIGITAL PREOPERACIONAL -->
+      <section id="sec-inspeccion">
+        <div class="section-heading">
+          <span class="step-badge">3</span>
+          <h2>La inspección 360° y el checklist digital frenan fallas antes del arranque</h2>
+        </div>
+
+        <p>
+          El control preoperacional tiene dos piezas inseparables: primero realizas una <strong>inspección 360°</strong> alrededor del montacargas para verificar sus condiciones generales; luego diligencias el <strong>checklist preoperacional digital</strong> antes de iniciar el turno.
+        </p>
+
+        <div class="inset">
+          <div class="inset-title">Regla de trazabilidad y escalamiento de novedades</div>
+          <p style="margin-bottom: 0;">
+            Si detectas una novedad durante la inspección, debes registrarla en el checklist digital y comunicarla al <strong>supervisor</strong>, quien a su vez informa al <strong>proveedor correspondiente</strong>. El equipo con novedad no conforme <strong>no sigue la ruta normal de aprobación</strong>.
+          </p>
+        </div>
+
+        <div class="lab-panel" id="lab-inspeccion360">
+          <div class="lab-header">
+            <h3 class="lab-title">Simulador de Inspección 360° y Checklist Digital</h3>
+            <span class="status-tag" id="insp-badge">En revisión</span>
+          </div>
+          <p class="caption">
+            Selecciona una zona del montacargas para inspeccionar su punto crítico, registra si está <strong>Conforme</strong> o <strong>Con novedad</strong> y observa cómo reacciona el dictamen operativo.
+          </p>
+
+          <div class="schematic-box" style="margin-bottom: var(--space-lg);">
+            <svg viewBox="0 0 680 250" width="100%" aria-hidden="true" style="display:block; max-width:680px;">
+              <!-- Suelo -->
+              <line x1="20" y1="215" x2="660" y2="215" stroke="var(--on-surface)" stroke-width="2"></line>
+              <!-- Chasis y contrapeso -->
+              <path d="M210 185 L430 185 L455 120 L380 120 L355 140 L210 140 Z" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2.5"></path>
+              <!-- Jaula cabina (Techo protector) -->
+              <polyline points="240,140 245,45 375,45 385,120" fill="none" stroke="var(--on-surface)" stroke-width="4"></polyline>
+              <!-- Asiento y volante -->
+              <rect x="295" y="102" width="38" height="36" fill="var(--on-surface-variant)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+              <line x1="255" y1="140" x2="275" y2="100" stroke="var(--on-surface)" stroke-width="3"></line>
+              <line x1="265" y1="98" x2="286" y2="103" stroke="var(--on-surface)" stroke-width="3"></line>
+              <!-- Mástil -->
+              <rect x="190" y="30" width="16" height="165" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5"></rect>
+              <!-- Respaldo de carga y Horquillas -->
+              <rect x="176" y="135" width="14" height="55" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"></rect>
+              <path d="M176 184 L65 184 L65 194 L190 194 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"></path>
+              <!-- Ruedas -->
+              <circle cx="222" cy="192" r="23" fill="var(--on-surface)"></circle>
+              <circle cx="222" cy="192" r="10" fill="var(--surface-container-high)"></circle>
+              <circle cx="408" cy="195" r="20" fill="var(--on-surface)"></circle>
+              <circle cx="408" cy="195" r="8" fill="var(--surface-container-high)"></circle>
+              <!-- Faros / Baliza -->
+              <rect x="355" y="34" width="14" height="11" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+              <rect x="234" y="65" width="10" height="12" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+
+              <!-- Marcadores numéricos de las 6 zonas 360 -->
+              <g class="zone-hotspot" onclick="seleccionarZona(0)">
+                <circle cx="115" cy="160" r="15" id="hz-0" fill="var(--primary)" stroke="var(--background)" stroke-width="2"></circle>
+                <text x="115" y="165" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-primary)">1</text>
+              </g>
+              <g class="zone-hotspot" onclick="seleccionarZona(1)">
+                <circle cx="222" cy="192" r="15" id="hz-1" fill="var(--primary)" stroke="var(--background)" stroke-width="2"></circle>
+                <text x="222" y="197" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-primary)">2</text>
+              </g>
+              <g class="zone-hotspot" onclick="seleccionarZona(2)">
+                <circle cx="310" cy="82" r="15" id="hz-2" fill="var(--primary)" stroke="var(--background)" stroke-width="2"></circle>
+                <text x="310" y="87" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-primary)">3</text>
+              </g>
+              <g class="zone-hotspot" onclick="seleccionarZona(3)">
+                <circle cx="415" cy="145" r="15" id="hz-3" fill="var(--primary)" stroke="var(--background)" stroke-width="2"></circle>
+                <text x="415" y="150" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-primary)">4</text>
+              </g>
+              <g class="zone-hotspot" onclick="seleccionarZona(4)">
+                <circle cx="362" cy="24" r="15" id="hz-4" fill="var(--primary)" stroke="var(--background)" stroke-width="2"></circle>
+                <text x="362" y="29" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-primary)">5</text>
+              </g>
+              <g class="zone-hotspot" onclick="seleccionarZona(5)">
+                <circle cx="515" cy="100" r="15" id="hz-5" fill="var(--primary)" stroke="var(--background)" stroke-width="2"></circle>
+                <text x="515" y="105" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="800" fill="var(--on-primary)">6</text>
+              </g>
+
+              <!-- Leyenda directa en el esquema -->
+              <text x="475" y="45" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Zonas de inspección 360°:</text>
+              <text x="475" y="64" font-family="Public Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">1. Horquillas y mástil</text>
+              <text x="475" y="82" font-family="Public Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">2. Llantas, frenos y chasis</text>
+              <text x="475" y="100" font-family="Public Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">3. Cabina, asiento y mandos</text>
+              <text x="475" y="118" font-family="Public Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">4. Motor / batería / fugas</text>
+              <text x="475" y="136" font-family="Public Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">5. Luces, pito y baliza</text>
+              <text x="475" y="154" font-family="Public Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">6. Placa nominal (3,4 t)</text>
+            </svg>
+
+            <div class="button-row" style="margin-bottom: 0;">
+              <button type="button" class="button button--secondary" onclick="seleccionarZona(0)">Zona 1: Horquillas</button>
+              <button type="button" class="button button--secondary" onclick="seleccionarZona(1)">Zona 2: Llantas</button>
+              <button type="button" class="button button--secondary" onclick="seleccionarZona(2)">Zona 3: Cabina</button>
+              <button type="button" class="button button--secondary" onclick="seleccionarZona(3)">Zona 4: Motriz</button>
+              <button type="button" class="button button--secondary" onclick="seleccionarZona(4)">Zona 5: Señalización</button>
+              <button type="button" class="button button--secondary" onclick="seleccionarZona(5)">Zona 6: Placa 3,4 t</button>
+            </div>
+          </div>
+
+          <div id="checklist-items-container"></div>
+
+          <div class="button-row">
+            <button type="button" class="button button--secondary" onclick="simularFallaChecklist()">Simular hallazgo de novedad</button>
+            <button type="button" class="button button--secondary" onclick="aprobarTodoChecklist()">Marcar todo conforme</button>
+          </div>
+
+          <div id="checklist-dictamen" class="inset inset--positive" aria-live="polite" style="margin-bottom: 0;"></div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4: REGLAS INTERNAS DE SEGURIDAD Y SIMULADOR -->
+      <section id="sec-reglas">
+        <div class="section-heading">
+          <span class="step-badge">4</span>
+          <h2>Ocho reglas internas no negociables en los pasillos del CD Pasto</h2>
+        </div>
+
+        <p>
+          Incluso con un equipo mecánicamente perfecto, los incidentes ocurren por decisiones inseguras en ruta. El procedimiento fija ocho políticas específicas de operación dentro del centro de distribución.
+        </p>
+
+        <div class="rules-grid">
+          <div class="rule-item">
+            <div class="rule-num">Regla 01 · Pasajeros</div>
+            <p style="margin-bottom: 0;">Prohibido transportar personas en el equipo, tanto en cabina como sobre las horquillas o el contrapeso.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-num">Regla 02 · Zonas inferiores</div>
+            <p style="margin-bottom: 0;">Restringir el acceso de colaboradores a las horquillas y zonas inferiores del equipo elevado.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-num">Regla 03 · Velocidad</div>
+            <p style="margin-bottom: 0;">Respetar el límite interno de <strong>10 km/h</strong> en las áreas de circulación.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-num">Regla 04 · Fatiga</div>
+            <p style="margin-bottom: 0;">Restringir la operación cuando el trabajador presenta sueño o cansancio.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-num">Regla 05 · Superficie</div>
+            <p style="margin-bottom: 0;">Evaluar las condiciones del suelo (desniveles, humedad, obstáculos) antes de transitar con carga.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-num">Regla 06 · Puntos ciegos</div>
+            <p style="margin-bottom: 0;">Aplicar controles de advertencia sonora y visual en esquinas y puertas.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-num">Regla 07 · Carga máxima</div>
+            <p style="margin-bottom: 0;">Respetar la capacidad nominal indicada para el equipo (<strong>3,4 toneladas</strong> en el caso estudiado).</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-num">Regla 08 · Estabilidad</div>
+            <p style="margin-bottom: 0;">Verificar las condiciones de las estibas y la estabilidad de las cargas antes de elevar o mover.</p>
+          </div>
+        </div>
+
+        <div class="lab-panel" id="lab-reglas">
+          <div class="lab-header">
+            <h3 class="lab-title">Laboratorio de riesgo operativo en ruta</h3>
+            <span class="status-tag">Práctica 3 · Límites del caso</span>
+          </div>
+          <p class="caption">
+            Ajusta las variables de un traslado real en bodega para comprobar cuándo una maniobra permanece dentro de los parámetros del SOP y cuándo exige detenerse.
+          </p>
+
+          <div class="split-grid">
+            <div>
+              <div class="field-group">
+                <label class="field-label" for="sim-vel-num">Velocidad de desplazamiento (km/h)</label>
+                <div class="dual-control">
+                  <input type="range" id="sim-vel-range" min="0" max="18" step="1" value="8" oninput="syncVelFromSlider(this.value)">
+                  <input type="number" class="input-box tabular" id="sim-vel-num" min="0" max="18" step="1" value="8" oninput="syncVelFromNumber(this.value)">
+                </div>
+                <span class="field-hint">Límite interno documentado: 10 km/h.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="sim-carga-num">Peso de la carga en horquillas (toneladas)</label>
+                <div class="dual-control">
+                  <input type="range" id="sim-carga-range" min="0.2" max="4.5" step="0.1" value="2.4" oninput="syncCargaFromSlider(this.value)">
+                  <input type="number" class="input-box tabular" id="sim-carga-num" min="0.2" max="4.5" step="0.1" value="2.4" oninput="syncCargaFromNumber(this.value)">
+                </div>
+                <span class="field-hint">Capacidad nominal del caso: 3,4 toneladas.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="sim-estiba">Estado de estiba y condiciones del suelo</label>
+                <select class="select-box" id="sim-estiba" onchange="evaluarRiesgoRuta()">
+                  <option value="optima">Estiba íntegra, carga estable y piso seco/nivelado</option>
+                  <option value="danada">Estiba fracturada o carga inclinada</option>
+                  <option value="suelo">Suelo húmedo o con obstrucción en esquina</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <div style="display:flex; align-items:center; gap: var(--space-sm);">
+                  <input type="checkbox" id="sim-pasajero" onchange="evaluarRiesgoRuta()">
+                  <label class="field-label" for="sim-pasajero">Acompañante subido en estribo u horquillas</label>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div id="sim-riesgo-panel" class="inset inset--positive" aria-live="polite" style="margin-top: 0;"></div>
+
+              <div class="schematic-box">
+                <svg viewBox="0 0 360 150" width="100%" aria-hidden="true" style="display:block;">
+                  <line x1="15" y1="125" x2="345" y2="125" stroke="var(--on-surface)" stroke-width="2"></line>
+                  <!-- Zona límite velocidad -->
+                  <rect x="20" y="18" width="178" height="22" fill="var(--positive-container)" stroke="var(--on-surface)" stroke-width="1"></rect>
+                  <rect x="198" y="18" width="142" height="22" fill="var(--error-container)" stroke="var(--on-surface)" stroke-width="1"></rect>
+                  <line x1="198" y1="12" x2="198" y2="46" stroke="var(--on-surface)" stroke-width="2"></line>
+                  <text x="198" y="10" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">10 km/h</text>
+                  <!-- Barra dinámica velocidad -->
+                  <rect x="20" y="22" width="142" height="14" id="svg-vel-bar" fill="var(--data-1)"></rect>
+                  <text x="20" y="60" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)" id="svg-vel-txt">Velocidad: 8 km/h</text>
+
+                  <!-- Capacidad de carga -->
+                  <rect x="20" y="75" width="242" height="22" fill="var(--positive-container)" stroke="var(--on-surface)" stroke-width="1"></rect>
+                  <rect x="262" y="75" width="78" height="22" fill="var(--error-container)" stroke="var(--on-surface)" stroke-width="1"></rect>
+                  <line x1="262" y1="69" x2="262" y2="103" stroke="var(--on-surface)" stroke-width="2"></line>
+                  <text x="262" y="67" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">3,4 t</text>
+                  <rect x="20" y="79" width="170" height="14" id="svg-carga-bar" fill="var(--data-1)"></rect>
+                  <text x="20" y="116" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)" id="svg-carga-txt">Carga: 2,4 t</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5: ACTIVIDADES DEL PROCESO (APILAMIENTO Y DESAPILAMIENTO) -->
+      <section id="sec-manipulacion">
+        <div class="section-heading">
+          <span class="step-badge">5</span>
+          <h2>Apilamiento y desapilamiento ordenan cada movimiento en estantería</h2>
+        </div>
+
+        <p>
+          El procedimiento organiza el trabajo del montacarguista en etapas secuenciales: <strong>Preparación</strong> (verificación inicial y registro), <strong>Control de novedades</strong> (reporte y trazabilidad) y <strong>Manipulación de productos</strong> mediante dos operaciones técnicas definidas que requieren formación supervisada:
+        </p>
+
+        <div class="summary-list">
+          <div class="summary-row">
+            <div class="summary-key">Apilamiento</div>
+            <div class="summary-val">Ubicación de productos desde la zona de tránsito o recepción hacia las posiciones de almacenamiento definidas dentro del centro de distribución.</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-key">Desapilamiento</div>
+            <div class="summary-val">Recuperación de productos previamente almacenados en estantería para atender movimientos internos o despachos.</div>
+          </div>
+        </div>
+
+        <div class="lab-panel" id="lab-maniobra">
+          <div class="lab-header">
+            <h3 class="lab-title">Comparador paso a paso: Apilamiento vs. Desapilamiento</h3>
+            <span class="status-tag">Práctica 4 · Secuencia técnica</span>
+          </div>
+
+          <div class="button-row" style="margin-top: 0;">
+            <button type="button" class="button button--active" id="btn-modo-apilar" onclick="setModoManiobra('apilar')">Ver Apilamiento (Almacenar)</button>
+            <button type="button" class="button button--secondary" id="btn-modo-desapilar" onclick="setModoManiobra('desapilar')">Ver Desapilamiento (Recuperar)</button>
+          </div>
+
+          <div class="split-grid">
+            <div class="schematic-box">
+              <svg viewBox="0 0 360 220" width="100%" aria-hidden="true" style="display:block;">
+                <!-- Piso -->
+                <line x1="10" y1="198" x2="350" y2="198" stroke="var(--on-surface)" stroke-width="2"></line>
+                <!-- Rack / Estantería -->
+                <rect x="245" y="25" width="8" height="173" fill="var(--on-surface)"></rect>
+                <rect x="325" y="25" width="8" height="173" fill="var(--on-surface)"></rect>
+                <rect x="245" y="105" width="88" height="7" fill="var(--primary)"></rect>
+                <rect x="245" y="188" width="88" height="7" fill="var(--primary)"></rect>
+                <!-- Estiba fija en piso o nivel inferior -->
+                <rect x="260" y="152" width="56" height="36" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"></rect>
+                <text x="288" y="174" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">Nivel 1</text>
+
+                <!-- Montacargas simplificado -->
+                <rect x="55" y="148" width="75" height="40" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                <polyline points="70,148 75,105 115,105 120,148" fill="none" stroke="var(--on-surface)" stroke-width="2.5"></polyline>
+                <circle cx="70" cy="188" r="10" fill="var(--on-surface)"></circle>
+                <circle cx="118" cy="188" r="10" fill="var(--on-surface)"></circle>
+                <!-- Mástil -->
+                <rect x="130" y="55" width="8" height="136" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                <!-- Horquillas y estiba móvil -->
+                <g id="svg-palet-movil" transform="translate(0, 0)">
+                  <rect x="138" y="178" width="60" height="6" fill="var(--primary)"></rect>
+                  <rect x="142" y="142" width="52" height="36" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2"></rect>
+                  <text x="168" y="164" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary)">Estiba</text>
+                </g>
+
+                <!-- Flecha de dirección -->
+                <text x="18" y="24" font-family="Public Sans, sans-serif" font-size="12" font-weight="800" fill="var(--primary)" id="svg-maniobra-titulo">APILAMIENTO · Paso 1 de 4</text>
+                <text x="288" y="45" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">Posición Nivel 2</text>
+              </svg>
+
+              <div class="button-row" style="margin-bottom: 0;">
+                <button type="button" class="button button--secondary" onclick="cambiarPasoManiobra(-1)">Paso anterior</button>
+                <button type="button" class="button" onclick="cambiarPasoManiobra(1)">Siguiente paso</button>
+              </div>
+            </div>
+
+            <div id="maniobra-detalle" class="inset" aria-live="polite" style="margin-top: 0; margin-bottom: 0;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 6: FLUJOGRAMA OPERATIVO Y COMPUERTA DE DECISIÓN -->
+      <section id="sec-flujograma">
+        <div class="section-heading">
+          <span class="step-badge">6</span>
+          <h2>El flujograma impide avanzar si el registro preoperacional falla</h2>
+        </div>
+
+        <p>
+          La secuencia administrativa y operativa consta de ocho pasos articulados alrededor de una compuerta de control en el paso 5: <strong>si el registro preoperacional no cumple las condiciones establecidas, el proceso no continúa por la ruta de aprobación</strong> y se activa el reporte al supervisor y proveedor.
+        </p>
+
+        <div class="lab-panel" id="lab-flujograma">
+          <div class="lab-header">
+            <h3 class="lab-title">Explorador interactivo del flujograma operativo</h3>
+            <span class="status-tag">Práctica 5 · Ruta de decisión</span>
+          </div>
+
+          <div class="button-row" style="margin-top: 0;">
+            <button type="button" class="button button--active" id="btn-flujo-conforme" onclick="setRutaFlujo('conforme')">Ruta A: Registro Conforme</button>
+            <button type="button" class="button button--secondary" id="btn-flujo-novedad" onclick="setRutaFlujo('novedad')">Ruta B: Novedad Detectada (No Conforme)</button>
+          </div>
+
+          <div class="split-grid">
+            <div class="flow-steps" id="flow-steps-list"></div>
+            <div id="flow-node-detail" class="inset" aria-live="polite" style="margin: 0;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 7: INDICADORES KPI DE PRODUCTIVIDAD -->
+      <section id="sec-kpi">
+        <div class="section-heading">
+          <span class="step-badge">7</span>
+          <h2>Dos indicadores KPI miden el rendimiento por hora trabajada</h2>
+        </div>
+
+        <p>
+          Además de la seguridad, el procedimiento define dos indicadores de desempeño para estudiar la relación entre los recursos utilizados y el volumen de carga movilizado en el turno:
+        </p>
+
+        <div class="figures-grid">
+          <div class="figure-tile">
+            <div class="figure-label">KPI 1 · Productividad de combustible</div>
+            <div class="figure-value" style="font-size: 1.35rem;">m³ / horas trabajadas</div>
+            <div class="figure-desc">Relaciona el volumen movilizado en metros cúbicos con el tiempo operativo.</div>
+          </div>
+          <div class="figure-tile">
+            <div class="figure-label">KPI 2 · Productividad del montacargas</div>
+            <div class="figure-value" style="font-size: 1.35rem;">hectolitros / horas</div>
+            <div class="figure-desc">Relaciona los hectolitros del día con las horas trabajadas del montacargas.</div>
+          </div>
+        </div>
+
+        <div class="lab-panel" id="lab-kpi">
+          <div class="lab-header">
+            <h3 class="lab-title">Calculadora y comparador de productividad por turno</h3>
+            <span class="status-tag">Práctica 6 · Cálculo KPI</span>
+          </div>
+          <p class="caption">
+            Ingresa los datos de un turno de operación (o carga un escenario de práctica) para calcular ambos KPI y compararlos frente a un turno de referencia estándar (48 m³, 360 hl en 8 h).
+          </p>
+
+          <div class="button-row" style="margin-top: 0;">
+            <button type="button" class="button button--secondary" onclick="cargarEscenarioKpi(48, 360, 8)">Escenario base (8 h)</button>
+            <button type="button" class="button button--secondary" onclick="cargarEscenarioKpi(68, 520, 8)">Alta rotación en despacho</button>
+            <button type="button" class="button button--secondary" onclick="cargarEscenarioKpi(24, 180, 6)">Turno reducido por novedad</button>
+          </div>
+
+          <div class="split-grid">
+            <div>
+              <div class="field-group">
+                <label class="field-label" for="kpi-m3-num">Volumen movilizado (m³)</label>
+                <div class="dual-control">
+                  <input type="range" id="kpi-m3-range" min="5" max="120" step="1" value="48" oninput="syncM3FromSlider(this.value)">
+                  <input type="number" class="input-box tabular" id="kpi-m3-num" min="1" max="500" step="1" value="48" oninput="syncM3FromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="kpi-hl-num">Volumen del día (hectolitros)</label>
+                <div class="dual-control">
+                  <input type="range" id="kpi-hl-range" min="50" max="900" step="10" value="360" oninput="syncHlFromSlider(this.value)">
+                  <input type="number" class="input-box tabular" id="kpi-hl-num" min="1" max="2000" step="1" value="360" oninput="syncHlFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="kpi-hr-num">Horas trabajadas del montacargas</label>
+                <div class="dual-control">
+                  <input type="range" id="kpi-hr-range" min="1" max="12" step="0.5" value="8" oninput="syncHrFromSlider(this.value)">
+                  <input type="number" class="input-box tabular" id="kpi-hr-num" min="0.5" max="24" step="0.5" value="8" oninput="syncHrFromNumber(this.value)">
+                </div>
+              </div>
+              <p id="kpi-error-msg" class="error-text" style="min-height: 1.4em; margin-bottom: 0;"></p>
+            </div>
+
+            <div>
+              <div class="figures-grid" style="margin-top: 0;">
+                <div class="figure-tile">
+                  <div class="figure-label">KPI Combustible</div>
+                  <div class="figure-value" id="kpi-out-comb">6,00</div>
+                  <div class="figure-desc">m³ / hora trabajada</div>
+                </div>
+                <div class="figure-tile">
+                  <div class="figure-label">KPI Montacargas</div>
+                  <div class="figure-value" id="kpi-out-monta">45,0</div>
+                  <div class="figure-desc">hectolitros / hora</div>
+                </div>
+              </div>
+
+              <div class="kpi-chart-wrap" style="margin-bottom: 0;">
+                <div style="font-weight: 700; margin-bottom: var(--space-sm);">Comparación directa contra referencia base (8 h)</div>
+
+                <div class="kpi-bar-group">
+                  <div class="kpi-bar-label-row">
+                    <span><strong>Combustible — Turno actual</strong></span>
+                    <span class="tabular" id="bar-label-comb-act">6,00 m³/h</span>
+                  </div>
+                  <div class="kpi-bar-track">
+                    <div class="kpi-bar-fill" id="bar-fill-comb-act" style="width: 40%; background: var(--data-1);"></div>
+                  </div>
+                </div>
+
+                <div class="kpi-bar-group">
+                  <div class="kpi-bar-label-row">
+                    <span>Referencia base (48 m³ / 8 h)</span>
+                    <span class="tabular">6,00 m³/h</span>
+                  </div>
+                  <div class="kpi-bar-track">
+                    <div class="kpi-bar-fill" style="width: 40%; background: var(--data-context);"></div>
+                  </div>
+                </div>
+
+                <div class="kpi-bar-group">
+                  <div class="kpi-bar-label-row">
+                    <span><strong>Montacargas — Turno actual</strong></span>
+                    <span class="tabular" id="bar-label-mon-act">45,0 hl/h</span>
+                  </div>
+                  <div class="kpi-bar-track">
+                    <div class="kpi-bar-fill" id="bar-fill-mon-act" style="width: 45%; background: var(--data-2);"></div>
+                  </div>
+                </div>
+
+                <div class="kpi-bar-group" style="margin-bottom: 0;">
+                  <div class="kpi-bar-label-row">
+                    <span>Referencia base (360 hl / 8 h)</span>
+                    <span class="tabular">45,0 hl/h</span>
+                  </div>
+                  <div class="kpi-bar-track">
+                    <div class="kpi-bar-fill" style="width: 45%; background: var(--data-context);"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 8: AUTOEVALUACIÓN Y CONTROL DOCUMENTAL -->
+      <section id="sec-evaluacion">
+        <div class="section-heading">
+          <span class="step-badge">8</span>
+          <h2>Comprueba tu dominio operativo y revisa el historial del documento</h2>
+        </div>
+
+        <p>
+          Responde las cinco situaciones operativas basadas en el procedimiento del CD Pasto. Cada pregunta ofrece explicación inmediata para reforzar el criterio correcto.
+        </p>
+
+        <div class="lab-panel" id="lab-quiz">
+          <div class="lab-header">
+            <h3 class="lab-title">Autoevaluación de caso práctico</h3>
+            <span class="status-tag" id="quiz-score-tag">Puntaje: 0 / 5</span>
+          </div>
+
+          <div id="quiz-container"></div>
+
+          <div class="button-row" style="margin-bottom: 0;">
+            <button type="button" class="button button--secondary" id="btn-reset-quiz" onclick="reiniciarQuiz(this)">Reiniciar autoevaluación</button>
+          </div>
+        </div>
+
+        <h3>Cinco pilares del caso empresarial</h3>
+        <ol>
+          <li><strong>Estandarización:</strong> actividades organizadas mediante un procedimiento formal y verificable.</li>
+          <li><strong>Responsabilidad:</strong> obligaciones claras del operador y canales definidos de comunicación con el supervisor.</li>
+          <li><strong>Trazabilidad:</strong> el checklist digital conserva registro histórico de condiciones y novedades.</li>
+          <li><strong>Seguridad:</strong> políticas internas y compuertas de control para prevenir accidentes y daños.</li>
+          <li><strong>Productividad:</strong> indicadores cuantitativos que vinculan recursos empleados con volumen movilizado.</li>
+        </ol>
+
+        <details class="handbook-details">
+          <summary>Histórico de modificaciones del documento de referencia (Revisiones 0 a 4)</summary>
+          <table class="handbook-table">
+            <thead>
+              <tr>
+                <th>Revisión</th>
+                <th>Responsable</th>
+                <th>Fecha</th>
+                <th>Modificación registrada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tabular">0</td>
+                <td>Gloria Obando</td>
+                <td class="tabular">15/03/2021</td>
+                <td>Creación del documento</td>
+              </tr>
+              <tr>
+                <td class="tabular">1</td>
+                <td>Andrea Leguizamo</td>
+                <td class="tabular">07/04/2022</td>
+                <td>Actualización de matriz RACI y flujograma</td>
+              </tr>
+              <tr>
+                <td class="tabular">2</td>
+                <td>Juliana Vargas</td>
+                <td class="tabular">08/04/2022</td>
+                <td>Actualización de matriz RACI y adecuación al CD Pasto</td>
+              </tr>
+              <tr>
+                <td class="tabular">3</td>
+                <td>Juliana Vargas</td>
+                <td class="tabular">24/05/2022</td>
+                <td>Actualización del flujograma y del desarrollo del proceso</td>
+              </tr>
+              <tr>
+                <td class="tabular">4</td>
+                <td>Diego A. Soto</td>
+                <td class="tabular">21/09/2023</td>
+                <td>Revisión y aplicación del documento</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+
+        <footer style="margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid var(--outline-variant);">
+          <p class="caption" style="margin-bottom: var(--space-xs);">
+            <strong>Fuente documental:</strong> Reconstrucción educativa basada en el documento de estudio <em>SOP – Operación Segura de Montacargas</em> (Código SOP_SF_VCIO_1.3.3, Versión 3, revisión 21 de septiembre de 2023), caso empresarial Centro de Distribución Pasto (publicado en Scribd).
+          </p>
+          <p class="caption" style="margin-bottom: 0;">
+            Observación documental: la información disponible no autentica de forma independiente la razón social de la empresa responsable; debe emplearse como caso de referencia formativa.
+          </p>
+        </footer>
+      </section>
+    </main>
+
+    <!-- COLUMNA LATERAL DE NAVEGACIÓN Y PROGRESO -->
+    <aside class="side-column" aria-label="Navegación de la guía">
+      <div class="side-box">
+        <h2 class="side-title">Tu progreso de estudio</h2>
+        <div class="tabular" id="global-progress-text" style="font-weight: 800; font-size: 1.25rem;">0% completado</div>
+        <div class="progress-bar-track" aria-hidden="true">
+          <div class="progress-bar-fill" id="global-progress-fill"></div>
+        </div>
+        <p class="caption" id="global-progress-detail" style="margin-bottom: var(--space-sm);">
+          EPP: 0/5 · Inspección 360°: 0/6 · Evaluación: 0/5
+        </p>
+        <button type="button" class="button button--secondary" style="width: 100%;" id="btn-reset-all" onclick="reiniciarTodoProgreso(this)">Reiniciar progreso</button>
+      </div>
+
+      <nav class="side-box" aria-label="Índice de secciones">
+        <h2 class="side-title">Contenido de la guía</h2>
+        <ol class="toc-list">
+          <li><a href="#sec-responsabilidades">1. Perfil y responsabilidades</a></li>
+          <li><a href="#sec-epp">2. Elementos de protección (EPP)</a></li>
+          <li><a href="#sec-inspeccion">3. Inspección 360° y checklist</a></li>
+          <li><a href="#sec-reglas">4. Reglas internas de seguridad</a></li>
+          <li><a href="#sec-manipulacion">5. Apilamiento y desapilamiento</a></li>
+          <li><a href="#sec-flujograma">6. Flujograma y decisión</a></li>
+          <li><a href="#sec-kpi">7. Indicadores KPI</a></li>
+          <li><a href="#sec-evaluacion">8. Autoevaluación y control</a></li>
+        </ol>
+      </nav>
+    </aside>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATOS DEL PROCEDIMIENTO (con literales backtick para seguridad de escape)
+    // =========================================================================
+    const ZONAS_360 = [
+      {
+        id: `horquillas`,
+        titulo: `1. Horquillas, mástil y respaldo de carga`,
+        criterio: `Verificar ausencia de grietas, deformaciones en horquillas, cadenas de elevación tensas y pasadores de seguridad firmes.`
+      },
+      {
+        id: `llantas`,
+        titulo: `2. Llantas, frenos, dirección y chasis`,
+        criterio: `Comprobar desgaste parejo en banda de rodadura, tuercas completas, respuesta de freno de servicio/parqueo y dirección libre de juego excesivo.`
+      },
+      {
+        id: `cabina`,
+        titulo: `3. Cabina, techo protector y mandos`,
+        criterio: `Confirmar integridad del techo protector, ajuste de asiento, cinturón de seguridad funcional y palancas hidráulicas con retorno neutro.`
+      },
+      {
+        id: `motriz`,
+        titulo: `4. Sistema motriz (combustión o eléctrico) y fugas`,
+        criterio: `Revisar niveles de fluidos o carga de batería, ausencia de fugas hidráulicas o de combustible bajo el equipo y estado de mangueras.`
+      },
+      {
+        id: `senalizacion`,
+        titulo: `5. Luces, pito, baliza y alarma de reversa`,
+        criterio: `Probar iluminación delantera/trasera, pito para esquinas y puertas, luz estroboscópica y alarma sonora de retroceso.`
+      },
+      {
+        id: `placa`,
+        titulo: `6. Placa de capacidad nominal (3,4 toneladas) y visibilidad`,
+        criterio: `Asegurar legibilidad de la placa de capacidad nominal (3,4 t en este caso) y limpieza de espejos o puntos de visibilidad.`
+      }
+    ];
+
+    const PASOS_MANIOBRA = {
+      apilar: [
+        {
+          titulo: `Apilamiento · Paso 1 de 4: Aproximación frontal controlada`,
+          desc: `Con la carga estable sobre estiba verificada, acércate de frente a la estantería a baja velocidad (muy por debajo de los 10 km/h), manteniendo el mástil ligeramente inclinado hacia atrás.`,
+          tx: 0, ty: 0
+        },
+        {
+          titulo: `Apilamiento · Paso 2 de 4: Elevación y nivelación de mástil`,
+          desc: `Detén por completo el equipo frente a la posición asignada. Eleva las horquillas hasta superar el larguero del Nivel 2 y coloca el mástil vertical antes de avanzar.`,
+          tx: 15, ty: -82
+        },
+        {
+          titulo: `Apilamiento · Paso 3 de 4: Ingreso y asentamiento en posición`,
+          desc: `Avanza suavemente hasta alinear la estiba dentro de la posición de almacenamiento definida y desciende las horquillas hasta que la carga repose firme sobre la viga.`,
+          tx: 112, ty: -76
+        },
+        {
+          titulo: `Apilamiento · Paso 4 de 4: Retiro y descenso de horquillas`,
+          desc: `Retrocede lentamente mirando hacia atrás y activando advertencia en cruces; una vez liberado el rack, baja las horquillas a altura segura de traslado.`,
+          tx: 0, ty: 0
+        }
+      ],
+      desapilar: [
+        {
+          titulo: `Desapilamiento · Paso 1 de 4: Posicionamiento y elevación libre`,
+          desc: `Detén el autoelevador perpendicular a la estantería de donde recuperarás el producto. Eleva las horquillas sin carga hasta la altura exacta de entrada de la estiba en Nivel 2.`,
+          tx: 15, ty: -82
+        },
+        {
+          titulo: `Desapilamiento · Paso 2 de 4: Inserción de horquillas bajo la estiba`,
+          desc: `Introduce las horquillas por completo bajo la estiba verificando que no haya roturas ni cargas adyacentes enganchadas.`,
+          tx: 112, ty: -82
+        },
+        {
+          titulo: `Desapilamiento · Paso 3 de 4: Levantamiento e inclinación trasera`,
+          desc: `Eleva la estiba unos centímetros para despegarla del larguero, inclina ligeramente el mástil hacia atrás para estabilizar la carga y retrocede en línea recta.`,
+          tx: 20, ty: -85
+        },
+        {
+          titulo: `Desapilamiento · Paso 4 de 4: Descenso y traslado a despacho`,
+          desc: `Con el pasillo despejado, desciende la carga a posición baja de transporte y dirígete hacia la zona de movimiento interno o despacho respetando el tope de 10 km/h.`,
+          tx: 0, ty: 0
+        }
+      ]
+    };
+
+    const PASOS_FLUJOGRAMA = [
+      {
+        num: 1,
+        titulo: `Inicio del proceso`,
+        conforme: `El operario habilitado (B1 limpia y SENA/ONAC vigente) se presenta con sus 5 EPP completos al inicio del turno.`,
+        novedad: `El operario habilitado (B1 limpia y SENA/ONAC vigente) se presenta con sus 5 EPP completos al inicio del turno.`
+      },
+      {
+        num: 2,
+        titulo: `Inspección del equipo (360°)`,
+        conforme: `Recorrido completo alrededor del autoelevador revisando horquillas, llantas, cabina, sistema motriz, señalización y placa nominal.`,
+        novedad: `Durante el recorrido 360° se detecta una condición anormal (por ejemplo, fuga hidráulica o falla de alarma de reversa).`
+      },
+      {
+        num: 3,
+        titulo: `Diligenciamiento del checklist preoperacional`,
+        conforme: `El operador registra todos los ítems en el formulario digital dejando trazabilidad de conformidad antes del arranque.`,
+        novedad: `El operador consigna la novedad detectada en el checklist digital para dejar trazabilidad documental.`
+      },
+      {
+        num: 4,
+        titulo: `Verificación del registro`,
+        conforme: `Se valida que el checklist esté completo y sin observaciones críticas pendientes.`,
+        novedad: `Se revisa la novedad reportada y se escala de inmediato al supervisor de turno.`
+      },
+      {
+        num: 5,
+        titulo: `Decisión sobre la conformidad del registro`,
+        conforme: `COMPUERTA CUMPLE: todos los criterios están conformes; el flujo autoriza continuar hacia la operación.`,
+        novedad: `COMPUERTA NO CUMPLE: no se continúa por la ruta de aprobación. El supervisor informa al proveedor correspondiente para mantenimiento.`
+      },
+      {
+        num: 6,
+        titulo: `Continuación bajo condiciones autorizadas`,
+        conforme: `Operación habilitada respetando límite de 10 km/h, capacidad de 3,4 t, cero pasajeros y control en esquinas.`,
+        novedad: `RUTA BLOQUEADA PARA ESTE EQUIPO: el montacargas queda fuera de servicio hasta intervención del proveedor y nueva validación.`
+      },
+      {
+        num: 7,
+        titulo: `Actividades de apilamiento y desapilamiento`,
+        conforme: `Ejecución de almacenamiento en posiciones definidas y recuperación para despacho o movimiento interno.`,
+        novedad: `No aplicable mientras el equipo permanezca inmovilizado por novedad no conforme.`
+      },
+      {
+        num: 8,
+        titulo: `Finalización del proceso`,
+        conforme: `Cierre de turno, estacionamiento seguro y conservación de registros digitales y KPI del día.`,
+        novedad: `Cierre de reporte de novedad con trazabilidad abierta para seguimiento de proveedor y supervisor.`
+      }
+    ];
+
+    const PREGUNTAS_QUIZ = [
+      {
+        pregunta: `1. Un aspirante a operario tiene licencia B1 vigente, pero registra un comparendo sin pagar, y su certificado SENA fue expedido hace 14 meses. Según el SOP del CD Pasto, ¿puede operar?`,
+        opciones: [
+          `Sí, porque la licencia B1 está vigente y el certificado SENA no pierde validez.`,
+          `No, porque el documento exige licencia B1 sin multas ni comparendos y certificación con vigencia inferior a un año.`,
+          `Sí, siempre que firme un compromiso de pago antes del turno.`
+        ],
+        correcta: 1,
+        explicacion: `El procedimiento del CD Pasto establece expresamente licencia categoría B1 vigente sin multas ni comparendos y certificación SENA u ONAC con vigencia inferior a un año.`
+      },
+      {
+        pregunta: `2. Durante la inspección 360° preoperacional notas una fuga de aceite hidráulico bajo el mástil. ¿Qué indica el flujograma del procedimiento?`,
+        opciones: [
+          `Operar a menos de 5 km/h y reportar al finalizar la jornada.`,
+          `Registrar la novedad en el checklist digital, comunicarla al supervisor (quien informa al proveedor) y detener la ruta normal de aprobación.`,
+          `Limpiar el aceite y continuar si la carga pesa menos de 3,4 toneladas.`
+        ],
+        correcta: 1,
+        explicacion: `La compuerta de decisión del paso 5 impide continuar por la misma ruta de aprobación cuando el registro no es conforme; debe informarse al supervisor y este al proveedor.`
+      },
+      {
+        pregunta: `3. ¿Cuál es el conjunto completo de Elementos de Protección Personal (EPP) establecidos en el documento?`,
+        opciones: [
+          `Casco, gafas, guantes anticorte, chaleco reflectivo y botas de seguridad.`,
+          `Casco, tapabocas, overol térmico, guantes de látex y botas de caucho.`,
+          `Chaleco reflectivo, botas de seguridad y casco únicamente.`
+        ],
+        correcta: 0,
+        explicacion: `La sección 3 del SOP establece exactamente cinco EPP: casco de seguridad, gafas de seguridad, guantes anticorte, chaleco reflectivo y botas de seguridad.`
+      },
+      {
+        pregunta: `4. En el CD Pasto un compañero necesita cruzar rápido al muelle opuesto y pide ir de pie sobre el estribo del montacargas mientras vas a 8 km/h. ¿Es válido?`,
+        opciones: [
+          `Sí, porque se respeta el límite interno de 10 km/h.`,
+          `No, porque está prohibido transportar personas en el equipo y el acceso de colaboradores a horquillas o zonas inferiores está restringido.`,
+          `Sí, si lleva chaleco reflectivo y casco.`
+        ],
+        correcta: 1,
+        explicacion: `Las reglas internas prohíben taxativamente transportar personas en el montacargas sin excepción de velocidad ni distancia.`
+      },
+      {
+        pregunta: `5. Si un montacargas movilizó 400 hectolitros en 8 horas trabajadas, ¿cuál es su productividad del montacargas según la fórmula del SOP?`,
+        opciones: [
+          `50 hectolitros por hora trabajada.`,
+          `3.200 hectolitros por hora trabajada.`,
+          `0,02 metros cúbicos por hora trabajada.`
+        ],
+        correcta: 0,
+        explicacion: `La fórmula es Productividad del montacargas = hectolitros del día / horas trabajadas del montacargas (400 / 8 = 50 hl/h).`
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO PERSISTENTE DE LA APLICACIÓN
+    // =========================================================================
+    const appState = {
+      epp: {
+        casco: false,
+        gafas: false,
+        guantes: false,
+        chaleco: false,
+        botas: false
+      },
+      zonaActiva: 0,
+      checklist: {
+        horquillas: { estado: `pendiente`, nota: `` },
+        llantas: { estado: `pendiente`, nota: `` },
+        cabina: { estado: `pendiente`, nota: `` },
+        motriz: { estado: `pendiente`, nota: `` },
+        senalizacion: { estado: `pendiente`, nota: `` },
+        placa: { estado: `pendiente`, nota: `` }
+      },
+      modoManiobra: `apilar`,
+      pasoManiobra: 0,
+      rutaFlujo: `conforme`,
+      pasoFlujoActivo: 4,
+      kpi: { m3: 48, hl: 360, hr: 8 },
+      quiz: {}
+    };
+
+    async function guardarEstado() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            epp: appState.epp,
+            checklist: appState.checklist,
+            kpi: appState.kpi,
+            quiz: appState.quiz
+          });
+        } catch (err) {
+          // Falla silenciosa si el host rechaza temporalmente
+        }
+      }
+    }
+
+    function actualizarProgresoGlobal() {
+      const eppCount = Object.values(appState.epp).filter(Boolean).length;
+      const inspCount = Object.values(appState.checklist).filter(function(item) {
+        return item.estado !== `pendiente`;
+      }).length;
+      const quizCount = Object.keys(appState.quiz).length;
+
+      const totalItems = 5 + 6 + PREGUNTAS_QUIZ.length;
+      const doneItems = eppCount + inspCount + quizCount;
+      const pct = Math.round((doneItems / totalItems) * 100);
+
+      const textEl = document.getElementById(`global-progress-text`);
+      const fillEl = document.getElementById(`global-progress-fill`);
+      const detailEl = document.getElementById(`global-progress-detail`);
+
+      if (textEl) textEl.textContent = pct + `% completado`;
+      if (fillEl) fillEl.style.width = pct + `%`;
+      if (detailEl) {
+        detailEl.textContent = `EPP: ` + eppCount + `/5 · Inspección 360°: ` + inspCount + `/6 · Evaluación: ` + quizCount + `/` + PREGUNTAS_QUIZ.length;
+      }
+    }
+
+    // =========================================================================
+    // SECCIÓN 1: VERIFICADOR DE HABILITACIÓN
+    // =========================================================================
+    function evaluarHabilitacion() {
+      const licEl = document.getElementById(`hab-licencia`);
+      const certEl = document.getElementById(`hab-cert`);
+      const fatEl = document.getElementById(`hab-fatiga`);
+      const resEl = document.getElementById(`hab-resultado`);
+      if (!licEl || !certEl || !fatEl || !resEl) return;
+
+      const fallas = [];
+      if (licEl.value === `vigente_comparendo`) {
+        fallas.push(`Registra comparendos o multas pendientes; el requisito del caso exige licencia B1 sin multas ni comparendos.`);
+      } else if (licEl.value === `vencida`) {
+        fallas.push(`No cuenta con licencia de conducción categoría B1 vigente.`);
+      }
+
+      if (certEl.value === `avalada_vencida`) {
+        fallas.push(`La certificación SENA u ONAC supera un año de antigüedad; el documento exige vigencia inferior a un año.`);
+      } else if (certEl.value === `sin_aval`) {
+        fallas.push(`Carece de certificación de competencia avalada por SENA u ONAC.`);
+      }
+
+      if (fatEl.value === `fatiga`) {
+        fallas.push(`Presenta sueño o cansancio; la política interna restringe operar bajo fatiga.`);
+      }
+
+      if (fallas.length === 0) {
+        resEl.className = `inset inset--positive`;
+        resEl.innerHTML = `<div class="inset-title">Dictamen: HABILITADO PARA INSPECCIÓN PREOPERACIONAL</div><p style="margin-bottom: 0;">Cumple con licencia B1 sin comparendos, certificación SENA/ONAC menor a un año y estado físico apto. Puede pasar a verificar sus EPP y la inspección 360°.</p>`;
+      } else {
+        resEl.className = `inset inset--error`;
+        let itemsHtml = ``;
+        for (let i = 0; i < fallas.length; i++) {
+          itemsHtml += `<li>` + fallas[i] + `</li>`;
+        }
+        resEl.innerHTML = `<div class="inset-title error-text">Dictamen: NO AUTORIZADO PARA OPERAR</div><ul style="margin-bottom: 0;">` + itemsHtml + `</ul>`;
+      }
+    }
+
+    // =========================================================================
+    // SECCIÓN 2: INSPECTOR DE EPP
+    // =========================================================================
+    function renderEpp() {
+      const ids = [`casco`, `gafas`, `guantes`, `chaleco`, `botas`];
+      let count = 0;
+
+      for (let i = 0; i < ids.length; i++) {
+        const k = ids[i];
+        const checked = Boolean(appState.epp[k]);
+        if (checked) count++;
+        const cb = document.getElementById(`epp-` + k);
+        if (cb) cb.checked = checked;
+      }
+
+      // Colorear silueta SVG según verificación
+      const colorFill = function(ok) { return ok ? `var(--positive)` : `var(--primary-container)`; };
+      const elCasco = document.getElementById(`svg-epp-casco`);
+      const elGafasL = document.getElementById(`svg-epp-gafas-l`);
+      const elGafasR = document.getElementById(`svg-epp-gafas-r`);
+      const elGuantesL = document.getElementById(`svg-epp-guantes-l`);
+      const elGuantesR = document.getElementById(`svg-epp-guantes-r`);
+      const elChaleco = document.getElementById(`svg-epp-chaleco`);
+      const elBotasL = document.getElementById(`svg-epp-botas-l`);
+      const elBotasR = document.getElementById(`svg-epp-botas-r`);
+
+      if (elCasco) elCasco.setAttribute(`fill`, colorFill(appState.epp.casco));
+      if (elGafasL) elGafasL.setAttribute(`fill`, colorFill(appState.epp.gafas));
+      if (elGafasR) elGafasR.setAttribute(`fill`, colorFill(appState.epp.gafas));
+      if (elGuantesL) elGuantesL.setAttribute(`fill`, colorFill(appState.epp.guantes));
+      if (elGuantesR) elGuantesR.setAttribute(`fill`, colorFill(appState.epp.guantes));
+      if (elChaleco) elChaleco.setAttribute(`fill`, colorFill(appState.epp.chaleco));
+      if (elBotasL) elBotasL.setAttribute(`fill`, colorFill(appState.epp.botas));
+      if (elBotasR) elBotasR.setAttribute(`fill`, colorFill(appState.epp.botas));
+
+      const tag = document.getElementById(`epp-counter-tag`);
+      const statusBox = document.getElementById(`epp-status-box`);
+      if (tag) {
+        tag.textContent = count + ` de 5 verificados`;
+        tag.className = count === 5 ? `status-tag status-tag--positive` : `status-tag`;
+      }
+      if (statusBox) {
+        if (count === 5) {
+          statusBox.className = `inset inset--positive`;
+          statusBox.innerHTML = `<div class="inset-title">EPP completos</div><p style="margin-bottom: 0;">Todos los elementos de protección obligatorios están verificados. Puedes iniciar la inspección 360° del autoelevador.</p>`;
+        } else {
+          statusBox.className = `inset inset--warning`;
+          statusBox.innerHTML = `<div class="inset-title">Faltan ` + (5 - count) + ` elementos por verificar</div><p style="margin-bottom: 0;">Marca los 5 elementos obligatorios antes de iniciar la operación.</p>`;
+        }
+      }
+      actualizarProgresoGlobal();
+    }
+
+    function toggleEpp(key, isChecked) {
+      appState.epp[key] = Boolean(isChecked);
+      renderEpp();
+      guardarEstado();
+    }
+
+    function marcarTodosEpp(valor) {
+      const keys = Object.keys(appState.epp);
+      for (let i = 0; i < keys.length; i++) {
+        appState.epp[keys[i]] = Boolean(valor);
+      }
+      renderEpp();
+      guardarEstado();
+    }
+
+    // =========================================================================
+    // SECCIÓN 3: INSPECCIÓN 360° Y CHECKLIST DIGITAL
+    // =========================================================================
+    function seleccionarZona(idx) {
+      appState.zonaActiva = idx;
+      renderChecklist();
+    }
+
+    function setEstadoChecklist(zonaId, estado) {
+      if (!appState.checklist[zonaId]) return;
+      appState.checklist[zonaId].estado = estado;
+      if (estado === `novedad` && !appState.checklist[zonaId].nota) {
+        appState.checklist[zonaId].nota = `Novedad reportada para revisión del supervisor y proveedor.`;
+      }
+      renderChecklist();
+      guardarEstado();
+    }
+
+    function actualizarNotaChecklist(zonaId, valor) {
+      if (!appState.checklist[zonaId]) return;
+      appState.checklist[zonaId].nota = valor;
+      guardarEstado();
+    }
+
+    function simularFallaChecklist() {
+      appState.zonaActiva = 3;
+      appState.checklist.horquillas.estado = `conforme`;
+      appState.checklist.llantas.estado = `conforme`;
+      appState.checklist.cabina.estado = `conforme`;
+      appState.checklist.motriz.estado = `novedad`;
+      appState.checklist.motriz.nota = `Fuga visible de fluido hidráulico bajo el compartimento motor.`;
+      appState.checklist.senalizacion.estado = `conforme`;
+      appState.checklist.placa.estado = `conforme`;
+      renderChecklist();
+      guardarEstado();
+    }
+
+    function aprobarTodoChecklist() {
+      for (let i = 0; i < ZONAS_360.length; i++) {
+        const z = ZONAS_360[i];
+        appState.checklist[z.id].estado = `conforme`;
+        appState.checklist[z.id].nota = ``;
+      }
+      renderChecklist();
+      guardarEstado();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-items-container`);
+      const dictamenEl = document.getElementById(`checklist-dictamen`);
+      const badgeEl = document.getElementById(`insp-badge`);
+      if (!container || !dictamenEl || !badgeEl) return;
+
+      let html = ``;
+      let conformes = 0;
+      let novedades = 0;
+      let pendientes = 0;
+
+      for (let i = 0; i < ZONAS_360.length; i++) {
+        const z = ZONAS_360[i];
+        const st = appState.checklist[z.id];
+        if (st.estado === `conforme`) conformes++;
+        else if (st.estado === `novedad`) novedades++;
+        else pendientes++;
+
+        // Actualizar color del punto en el SVG
+        const hz = document.getElementById(`hz-` + i);
+        if (hz) {
+          if (st.estado === `novedad`) hz.setAttribute(`fill`, `var(--error)`);
+          else if (st.estado === `conforme`) hz.setAttribute(`fill`, `var(--positive)`);
+          else if (appState.zonaActiva === i) hz.setAttribute(`fill`, `var(--tertiary)`);
+          else hz.setAttribute(`fill`, `var(--primary)`);
+        }
+
+        const isActive = appState.zonaActiva === i;
+        let rowCls = `checklist-row`;
+        if (st.estado === `novedad`) rowCls += ` checklist-row--fault`;
+        else if (isActive) rowCls += ` checklist-row--active`;
+
+        const btnConfCls = st.estado === `conforme` ? `button button--active` : `button button--secondary`;
+        const btnNovCls = st.estado === `novedad` ? `button button--active` : `button button--secondary`;
+
+        html += `<div class="` + rowCls + `">`;
+        html += `<div>`;
+        html += `<div style="font-weight: 700;">` + z.titulo + `</div>`;
+        html += `<div class="caption">` + z.criterio + `</div>`;
+        if (st.estado === `novedad`) {
+          const safeNota = st.nota.replace(/"/g, `&quot;`);
+          html += `<div class="field-group" style="margin-top: var(--space-sm); margin-bottom: 0;">`;
+          html += `<label class="field-label error-text" for="nota-` + z.id + `">Descripción de la novedad para trazabilidad</label>`;
+          html += `<input type="text" class="input-box" id="nota-` + z.id + `" value="` + safeNota + `" oninput="actualizarNotaChecklist('` + z.id + `', this.value)">`;
+          html += `</div>`;
+        }
+        html += `</div>`;
+        html += `<div class="button-row" style="margin: 0;">`;
+        html += `<button type="button" class="` + btnConfCls + `" onclick="setEstadoChecklist('` + z.id + `', 'conforme')">Conforme</button>`;
+        html += `<button type="button" class="` + btnNovCls + `" onclick="setEstadoChecklist('` + z.id + `', 'novedad')">Con novedad</button>`;
+        html += `</div>`;
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+
+      if (novedades > 0) {
+        badgeEl.textContent = novedades + ` novedad(es) detectada(s)`;
+        badgeEl.className = `status-tag status-tag--error`;
+        dictamenEl.className = `inset inset--error`;
+        dictamenEl.innerHTML = `<div class="inset-title error-text">BLOQUEO OPERATIVO · No cumple condiciones de aprobación</div><p style="margin-bottom: 0;">El flujograma detiene el arranque: comunica la novedad de inmediato al <strong>supervisor</strong>, quien debe notificar al <strong>proveedor correspondiente</strong> para corrección con trazabilidad digital.</p>`;
+      } else if (pendientes > 0) {
+        badgeEl.textContent = conformes + ` de 6 revisados`;
+        badgeEl.className = `status-tag status-tag--warning`;
+        dictamenEl.className = `inset inset--warning`;
+        dictamenEl.innerHTML = `<div class="inset-title">Checklist incompleto (` + pendientes + ` zonas pendientes)</div><p style="margin-bottom: 0;">Finaliza el registro de las 6 zonas del recorrido 360° antes de habilitar la marcha del montacargas.</p>`;
+      } else {
+        badgeEl.textContent = `6 de 6 conformes`;
+        badgeEl.className = `status-tag status-tag--positive`;
+        dictamenEl.className = `inset inset--positive`;
+        dictamenEl.innerHTML = `<div class="inset-title positive-text">REGISTRO CONFORME · Aprobado para iniciar turno</div><p style="margin-bottom: 0;">Inspección 360° completa y trazabilidad digital registrada sin novedades. El proceso continúa por la ruta autorizada.</p>`;
+      }
+      actualizarProgresoGlobal();
+    }
+
+    // =========================================================================
+    // SECCIÓN 4: SIMULADOR DE REGLAS INTERNAS
+    // =========================================================================
+    function syncVelFromSlider(val) {
+      const numEl = document.getElementById(`sim-vel-num`);
+      if (numEl) numEl.value = val;
+      evaluarRiesgoRuta();
+    }
+
+    function syncVelFromNumber(val) {
+      const rngEl = document.getElementById(`sim-vel-range`);
+      if (rngEl) rngEl.value = val;
+      evaluarRiesgoRuta();
+    }
+
+    function syncCargaFromSlider(val) {
+      const numEl = document.getElementById(`sim-carga-num`);
+      if (numEl) numEl.value = val;
+      evaluarRiesgoRuta();
+    }
+
+    function syncCargaFromNumber(val) {
+      const rngEl = document.getElementById(`sim-carga-range`);
+      if (rngEl) rngEl.value = val;
+      evaluarRiesgoRuta();
+    }
+
+    function evaluarRiesgoRuta() {
+      const velEl = document.getElementById(`sim-vel-num`);
+      const cargaEl = document.getElementById(`sim-carga-num`);
+      const estibaEl = document.getElementById(`sim-estiba`);
+      const pasEl = document.getElementById(`sim-pasajero`);
+      const panelEl = document.getElementById(`sim-riesgo-panel`);
+      if (!velEl || !cargaEl || !estibaEl || !pasEl || !panelEl) return;
+
+      const vel = Math.max(0, Math.min(18, parseFloat(velEl.value) || 0));
+      const carga = Math.max(0, Math.min(4.5, parseFloat(cargaEl.value) || 0));
+      const estiba = estibaEl.value;
+      const pasajero = pasEl.checked;
+
+      // Actualizar gráfico SVG de barras
+      const velBar = document.getElementById(`svg-vel-bar`);
+      const velTxt = document.getElementById(`svg-vel-txt`);
+      const cargaBar = document.getElementById(`svg-carga-bar`);
+      const cargaTxt = document.getElementById(`svg-carga-txt`);
+
+      if (velBar) {
+        const wVel = Math.round((vel / 18) * 320);
+        velBar.setAttribute(`width`, String(wVel));
+        velBar.setAttribute(`fill`, vel > 10 ? `var(--error)` : `var(--data-1)`);
+      }
+      if (velTxt) velTxt.textContent = `Velocidad: ` + vel + ` km/h` + (vel > 10 ? ` (EXCEDE 10 km/h)` : ``);
+
+      if (cargaBar) {
+        const wCarga = Math.round((carga / 4.5) * 320);
+        cargaBar.setAttribute(`width`, String(wCarga));
+        cargaBar.setAttribute(`fill`, carga > 3.4 ? `var(--error)` : `var(--data-1)`);
+      }
+      if (cargaTxt) cargaTxt.textContent = `Carga: ` + carga.toFixed(1).replace(`.`, `,`) + ` t` + (carga > 3.4 ? ` (EXCEDE 3,4 t)` : ``);
+
+      const alertas = [];
+      if (vel > 10) alertas.push(`Velocidad de ` + vel + ` km/h supera el límite interno de 10 km/h.`);
+      if (carga > 3.4) alertas.push(`Carga de ` + carga.toFixed(1).replace(`.`, `,`) + ` t excede la capacidad nominal de 3,4 t.`);
+      if (estiba === `danada`) alertas.push(`Estiba fracturada o inestable: debes reacomodar o reemplazar la estiba antes de elevar.`);
+      if (estiba === `suelo`) alertas.push(`Condición de suelo riesgosa o esquina sin control de advertencia: reduce marcha, activa pito y despeja obstáculos.`);
+      if (pasajero) alertas.push(`Violación crítica: está prohibido transportar personas en el equipo o cerca de las horquillas.`);
+
+      if (alertas.length === 0) {
+        panelEl.className = `inset inset--positive`;
+        panelEl.innerHTML = `<div class="inset-title positive-text">CONDICIÓN OPERATIVA SEGURA</div><p style="margin-bottom: 0;">Traslado dentro de parámetros: ≤ 10 km/h, ≤ 3,4 t, sin pasajeros y con estabilidad verificada. Mantén advertencia sonora al cruzar puertas y esquinas.</p>`;
+      } else {
+        panelEl.className = `inset inset--error`;
+        let listHtml = ``;
+        for (let i = 0; i < alertas.length; i++) {
+          listHtml += `<li>` + alertas[i] + `</li>`;
+        }
+        panelEl.innerHTML = `<div class="inset-title error-text">MANIOBRA INSEGURA · DETENER Y CORREGIR (` + alertas.length + ` incumplimiento/s)</div><ul style="margin-bottom: 0;">` + listHtml + `</ul>`;
+      }
+    }
+
+    // =========================================================================
+    // SECCIÓN 5: APILAMIENTO Y DESAPILAMIENTO
+    // =========================================================================
+    function setModoManiobra(modo) {
+      appState.modoManiobra = modo;
+      appState.pasoManiobra = 0;
+      renderManiobra();
+    }
+
+    function cambiarPasoManiobra(delta) {
+      const lista = PASOS_MANIOBRA[appState.modoManiobra];
+      let next = appState.pasoManiobra + delta;
+      if (next < 0) next = lista.length - 1;
+      if (next >= lista.length) next = 0;
+      appState.pasoManiobra = next;
+      renderManiobra();
+    }
+
+    function renderManiobra() {
+      const btnApilar = document.getElementById(`btn-modo-apilar`);
+      const btnDesapilar = document.getElementById(`btn-modo-desapilar`);
+      const detalleEl = document.getElementById(`maniobra-detalle`);
+      const paletEl = document.getElementById(`svg-palet-movil`);
+      const titSvg = document.getElementById(`svg-maniobra-titulo`);
+
+      if (btnApilar) btnApilar.className = appState.modoManiobra === `apilar` ? `button button--active` : `button button--secondary`;
+      if (btnDesapilar) btnDesapilar.className = appState.modoManiobra === `desapilar` ? `button button--active` : `button button--secondary`;
+
+      const paso = PASOS_MANIOBRA[appState.modoManiobra][appState.pasoManiobra];
+      if (!paso) return;
+
+      if (paletEl) {
+        paletEl.setAttribute(`transform`, `translate(` + paso.tx + `, ` + paso.ty + `)`);
+      }
+      if (titSvg) {
+        const prefix = appState.modoManiobra === `apilar` ? `APILAMIENTO` : `DESAPILAMIENTO`;
+        titSvg.textContent = prefix + ` · Paso ` + (appState.pasoManiobra + 1) + ` de 4`;
+      }
+      if (detalleEl) {
+        detalleEl.innerHTML = `<div class="inset-title">` + paso.titulo + `</div><p>` + paso.desc + `</p><p class="caption" style="margin-bottom: 0;">Nota del SOP: ambas operaciones requieren entrenamiento técnico supervisado específico antes de ejecutarse de forma autónoma.</p>`;
+      }
+    }
+
+    // =========================================================================
+    // SECCIÓN 6: FLUJOGRAMA OPERATIVO
+    // =========================================================================
+    function setRutaFlujo(ruta) {
+      appState.rutaFlujo = ruta;
+      if (ruta === `novedad` && appState.pasoFlujoActivo > 5) {
+        appState.pasoFlujoActivo = 4;
+      }
+      renderFlujograma();
+    }
+
+    function seleccionarPasoFlujo(idx) {
+      appState.pasoFlujoActivo = idx;
+      renderFlujograma();
+    }
+
+    function renderFlujograma() {
+      const btnConf = document.getElementById(`btn-flujo-conforme`);
+      const btnNov = document.getElementById(`btn-flujo-novedad`);
+      const listEl = document.getElementById(`flow-steps-list`);
+      const detailEl = document.getElementById(`flow-node-detail`);
+      if (!listEl || !detailEl) return;
+
+      if (btnConf) btnConf.className = appState.rutaFlujo === `conforme` ? `button button--active` : `button button--secondary`;
+      if (btnNov) btnNov.className = appState.rutaFlujo === `novedad` ? `button button--active` : `button button--secondary`;
+
+      let html = ``;
+      for (let i = 0; i < PASOS_FLUJOGRAMA.length; i++) {
+        const p = PASOS_FLUJOGRAMA[i];
+        const isActive = appState.pasoFlujoActivo === i;
+        const isBlocked = appState.rutaFlujo === `novedad` && i >= 4;
+        let cls = `flow-node`;
+        if (isActive && isBlocked) cls += ` flow-node--blocked`;
+        else if (isActive) cls += ` flow-node--active`;
+
+        html += `<button type="button" class="` + cls + `" style="text-align:left; border-top:0; border-right:0; font-family:inherit; font-size:1rem;" onclick="seleccionarPasoFlujo(` + i + `)">`;
+        html += `<span class="step-badge step-badge--sm" style="` + (isBlocked ? `background: var(--error);` : ``) + `">` + p.num + `</span>`;
+        html += `<span style="font-weight:` + (isActive ? `800` : `600`) + `;">` + p.titulo + `</span>`;
+        html += `</button>`;
+      }
+      listEl.innerHTML = html;
+
+      const activo = PASOS_FLUJOGRAMA[appState.pasoFlujoActivo];
+      if (activo) {
+        const esBloqueo = appState.rutaFlujo === `novedad` && appState.pasoFlujoActivo >= 4;
+        detailEl.className = esBloqueo ? `inset inset--error` : `inset inset--positive`;
+        const texto = appState.rutaFlujo === `conforme` ? activo.conforme : activo.novedad;
+        detailEl.innerHTML = `<div class="inset-title">Paso ` + activo.num + `: ` + activo.titulo + `</div><p style="margin-bottom: 0;">` + texto + `</p>`;
+      }
+    }
+
+    // =========================================================================
+    // SECCIÓN 7: CALCULADORA KPI
+    // =========================================================================
+    function syncM3FromSlider(val) {
+      const el = document.getElementById(`kpi-m3-num`);
+      if (el) el.value = val;
+      actualizarKpi();
+    }
+    function syncM3FromNumber(val) {
+      const el = document.getElementById(`kpi-m3-range`);
+      if (el) el.value = Math.min(120, Math.max(5, parseFloat(val) || 5));
+      actualizarKpi();
+    }
+    function syncHlFromSlider(val) {
+      const el = document.getElementById(`kpi-hl-num`);
+      if (el) el.value = val;
+      actualizarKpi();
+    }
+    function syncHlFromNumber(val) {
+      const el = document.getElementById(`kpi-hl-range`);
+      if (el) el.value = Math.min(900, Math.max(50, parseFloat(val) || 50));
+      actualizarKpi();
+    }
+    function syncHrFromSlider(val) {
+      const el = document.getElementById(`kpi-hr-num`);
+      if (el) el.value = val;
+      actualizarKpi();
+    }
+    function syncHrFromNumber(val) {
+      const el = document.getElementById(`kpi-hr-range`);
+      if (el) el.value = Math.min(12, Math.max(1, parseFloat(val) || 1));
+      actualizarKpi();
+    }
+
+    function cargarEscenarioKpi(m3, hl, hr) {
+      const m3Num = document.getElementById(`kpi-m3-num`);
+      const m3Rng = document.getElementById(`kpi-m3-range`);
+      const hlNum = document.getElementById(`kpi-hl-num`);
+      const hlRng = document.getElementById(`kpi-hl-range`);
+      const hrNum = document.getElementById(`kpi-hr-num`);
+      const hrRng = document.getElementById(`kpi-hr-range`);
+
+      if (m3Num) m3Num.value = m3;
+      if (m3Rng) m3Rng.value = m3;
+      if (hlNum) hlNum.value = hl;
+      if (hlRng) hlRng.value = hl;
+      if (hrNum) hrNum.value = hr;
+      if (hrRng) hrRng.value = hr;
+
+      actualizarKpi();
+    }
+
+    function actualizarKpi() {
+      const m3El = document.getElementById(`kpi-m3-num`);
+      const hlEl = document.getElementById(`kpi-hl-num`);
+      const hrEl = document.getElementById(`kpi-hr-num`);
+      const errEl = document.getElementById(`kpi-error-msg`);
+      const outComb = document.getElementById(`kpi-out-comb`);
+      const outMon = document.getElementById(`kpi-out-monta`);
+      if (!m3El || !hlEl || !hrEl || !errEl || !outComb || !outMon) return;
+
+      const m3 = parseFloat(m3El.value);
+      const hl = parseFloat(hlEl.value);
+      const hr = parseFloat(hrEl.value);
+
+      if (isNaN(m3) || isNaN(hl) || isNaN(hr) || m3 <= 0 || hl <= 0 || hr <= 0) {
+        errEl.textContent = `Ingresa valores mayores que cero; las horas trabajadas no pueden ser 0.`;
+        return;
+      }
+      errEl.textContent = ``;
+
+      appState.kpi = { m3: m3, hl: hl, hr: hr };
+
+      const kpiComb = m3 / hr;
+      const kpiMon = hl / hr;
+
+      outComb.textContent = kpiComb.toFixed(2).replace(`.`, `,`);
+      outMon.textContent = kpiMon.toFixed(1).replace(`.`, `,`);
+
+      const lblComb = document.getElementById(`bar-label-comb-act`);
+      const fillComb = document.getElementById(`bar-fill-comb-act`);
+      const lblMon = document.getElementById(`bar-label-mon-act`);
+      const fillMon = document.getElementById(`bar-fill-mon-act`);
+
+      if (lblComb) lblComb.textContent = kpiComb.toFixed(2).replace(`.`, `,`) + ` m³/h`;
+      if (fillComb) fillComb.style.width = Math.min(100, Math.round((kpiComb / 15) * 100)) + `%`;
+
+      if (lblMon) lblMon.textContent = kpiMon.toFixed(1).replace(`.`, `,`) + ` hl/h`;
+      if (fillMon) fillMon.style.width = Math.min(100, Math.round((kpiMon / 100) * 100)) + `%`;
+
+      guardarEstado();
+    }
+
+    // =========================================================================
+    // SECCIÓN 8: AUTOEVALUACIÓN
+    // =========================================================================
+    function responderQuiz(qIdx, optIdx) {
+      appState.quiz[qIdx] = optIdx;
+      renderQuiz();
+      guardarEstado();
+    }
+
+    function reiniciarQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Haz clic de nuevo para reiniciar autoevaluación`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar autoevaluación`;
+      }
+      appState.quiz = {};
+      renderQuiz();
+      guardarEstado();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const scoreTag = document.getElementById(`quiz-score-tag`);
+      if (!container || !scoreTag) return;
+
+      let html = ``;
+      let aciertos = 0;
+
+      for (let i = 0; i < PREGUNTAS_QUIZ.length; i++) {
+        const q = PREGUNTAS_QUIZ[i];
+        const resp = appState.quiz[i];
+        const respondida = typeof resp === `number`;
+        if (respondida && resp === q.correcta) aciertos++;
+
+        html += `<div class="quiz-block">`;
+        html += `<div style="font-weight: 700; margin-bottom: var(--space-sm);">` + q.pregunta + `</div>`;
+        html += `<div class="quiz-options">`;
+
+        for (let j = 0; j < q.opciones.length; j++) {
+          const isChosen = respondida && resp === j;
+          const btnCls = isChosen ? `button button--active quiz-option-btn` : `button button--secondary quiz-option-btn`;
+          html += `<button type="button" class="` + btnCls + `" onclick="responderQuiz(` + i + `, ` + j + `)">` + q.opciones[j] + `</button>`;
+        }
+        html += `</div>`;
+
+        if (respondida) {
+          const esCorrecta = resp === q.correcta;
+          const fbCls = esCorrecta ? `inset inset--positive` : `inset inset--error`;
+          const tituloFb = esCorrecta ? `Respuesta correcta` : `Respuesta incorrecta`;
+          const txtCls = esCorrecta ? `positive-text` : `error-text`;
+          html += `<div class="` + fbCls + `" style="margin-bottom: 0;">`;
+          html += `<div class="inset-title ` + txtCls + `">` + tituloFb + `</div>`;
+          html += `<p style="margin-bottom: 0;">` + q.explicacion + `</p>`;
+          html += `</div>`;
+        }
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+      scoreTag.textContent = `Puntaje: ` + aciertos + ` / ` + PREGUNTAS_QUIZ.length;
+      scoreTag.className = aciertos === PREGUNTAS_QUIZ.length ? `status-tag status-tag--positive` : `status-tag`;
+      actualizarProgresoGlobal();
+    }
+
+    // =========================================================================
+    // REINICIO GENERAL Y ARRANQUE CON NOTEBOOKAPPAPI
+    // =========================================================================
+    function reiniciarTodoProgreso(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio total`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar progreso`;
+      }
+
+      const eppKeys = Object.keys(appState.epp);
+      for (let i = 0; i < eppKeys.length; i++) appState.epp[eppKeys[i]] = false;
+
+      const chkKeys = Object.keys(appState.checklist);
+      for (let i = 0; i < chkKeys.length; i++) {
+        appState.checklist[chkKeys[i]] = { estado: `pendiente`, nota: `` };
+      }
+
+      appState.quiz = {};
+      cargarEscenarioKpi(48, 360, 8);
+      renderEpp();
+      renderChecklist();
+      renderQuiz();
+      guardarEstado();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.epp) Object.assign(appState.epp, saved.epp);
+            if (saved.checklist) {
+              const keys = Object.keys(appState.checklist);
+              for (let i = 0; i < keys.length; i++) {
+                const k = keys[i];
+                if (saved.checklist[k]) appState.checklist[k] = saved.checklist[k];
+              }
+            }
+            if (saved.kpi) {
+              appState.kpi = saved.kpi;
+              cargarEscenarioKpi(saved.kpi.m3 || 48, saved.kpi.hl || 360, saved.kpi.hr || 8);
+            }
+            if (saved.quiz) appState.quiz = saved.quiz;
+          }
+        } catch (err) {
+          // Iniciar con estado predeterminado si no hay estado guardado
+        }
+      }
+
+      evaluarHabilitacion();
+      renderEpp();
+      renderChecklist();
+      evaluarRiesgoRuta();
+      renderManiobra();
+      renderFlujograma();
+      actualizarKpi();
+      renderQuiz();
+      actualizarProgresoGlobal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
